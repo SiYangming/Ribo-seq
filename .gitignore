@@ -9,6 +9,21 @@ test/.help_out.txt
 # Runtime outputs
 /logs/
 /results/
+resources/**
+logs/**
+.snakemake
+.snakemake/**
+.test/results/*
+.test/resources/GSE182201/**
+.test/resources/GENCODE/**
+.test/resources/rRNA/**
+.test/resources/tRNA/**
+workflow/notebooks/.ipynb_checkpoints/**
+**/.Rhistory
+**/*.Rproj
+**/.Rproj.user/**
+**/.RData
+**/Rplots.pdf
 
 # Built indices (regenerable)
 **/STAR_index/

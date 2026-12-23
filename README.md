@@ -3,6 +3,8 @@
 > **Fork**：本仓库为 [Bushell-lab/Ribo-seq](https://github.com/Bushell-lab/Ribo-seq) 的 fork（[SiYangming/Ribo-seq](https://github.com/SiYangming/Ribo-seq)），在上游脚本基础上增加 `run.sh` 编排、环境变量参数化，以及 **`test/` chr20 冒烟模块**（校验依赖与链路是否完善）。
 >
 > bioskills 复合流程条目：`workflow/riboseq`（只登记本 fork 链接 + 编排说明）。
+>
+> Snakemake 编排版本（`run_smk.sh`、`workflow/`、`config/`）也在此仓库，见文末 [Snakemake 流程](#snakemake-流程run_smksh)。
 
 本指南介绍如何使用 `run.sh` 运行 Ribo-seq（RPFs / Totals / Downstream）。
 
@@ -321,3 +323,39 @@ The path to the parent directory needs to be set in both the common_variables.sh
 
 - To find the linux path, go to that directory in the terminal and use pwd to see what the full path is and then copy this into the shell script
 - To find the PC path, open R studio by doubleclicking on the common_variables.R script and use the getwd() function to find the current working directory. The parent directory will be a couple of directories up from this
+
+---
+
+# Snakemake 流程（`run_smk.sh`）
+
+[![Snakemake](https://img.shields.io/badge/snakemake-≥8.0.0-brightgreen.svg)](https://snakemake.github.io)
+[![GitHub actions status](https://github.com/SiYangming/Ribo-seq/workflows/Tests/badge.svg?branch=main)](https://github.com/SiYangming/Ribo-seq/actions?query=branch%3Amain+workflow%3ATests)
+[![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)
+
+同一套分析脚本（`Python_scripts/`、`R_scripts/`）的 Snakemake 编排版本（原 `riboseq.smk` 仓库已合并到本仓库）：Ribosome profiling (RPFs) plus matched total RNA-seq (Totals) and Downstream R analysis。
+
+## Usage
+
+```bash
+bash run_smk.sh --directory .test --cores 2
+```
+
+`exec_mode` in `config/config.yaml`: `native` | `conda` | `container`.
+
+`entrypoint`: `all` | `totals` | `rpfs` | `downstream` | `qc`.
+
+`container` uses Apptainer (`apptainer exec` / `--sdm apptainer`) and each tool's `container_image`. There is no Docker mode.
+
+Full chr20 smoke data: `bash .test/fetch_testdata.sh` (from `test/`).
+
+Snakemake wrapper 脚本位于 `workflow/scripts/`，共享的分析脚本直接复用根目录的 `Python_scripts/` 与 `R_scripts/`。
+
+## Authors
+
+- Yangming Si
+
+## References
+
+> Köster, J. et al. _Sustainable data analysis with Snakemake_. F1000Research, 2021.
+> Bushell-lab/Ribo-seq pipeline (fork: SiYangming/Ribo-seq).
+
