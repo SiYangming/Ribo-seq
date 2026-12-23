@@ -22,7 +22,8 @@ RPF_LENGTHS = list(
 )
 RSEM_INDEX = "results/index/rsem/rsem"
 STAR_INDEX = "results/index/star"
-SCRIPT_DIR = os.path.join(str(workflow.basedir), "scripts")
+SCRIPT_DIR = os.path.normpath(os.path.join(str(workflow.basedir), os.pardir, "Python_scripts"))
+R_SCRIPT_DIR = os.path.normpath(os.path.join(str(workflow.basedir), os.pardir, "R_scripts"))
 
 
 def _cell(sample, col):
@@ -108,7 +109,7 @@ def most_abundant_fasta():
 
 def r_params():
     return {
-        "rdir": os.path.join(str(workflow.basedir), "scripts", "R"),
+        "rdir": R_SCRIPT_DIR,
         "project_root": os.path.abspath("."),
         "info_csv": config.get("info_csv", ""),
         "fasta_dir": config.get("fasta_dir", "reference"),

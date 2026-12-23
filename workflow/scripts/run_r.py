@@ -1,4 +1,4 @@
-"""Run one or more R scripts from workflow/scripts/R with Ribo-seq env vars."""
+"""Run one or more R scripts from R_scripts with Ribo-seq env vars."""
 
 __author__ = "Yangming Si"
 __copyright__ = "Copyright 2026, Yangming Si"
